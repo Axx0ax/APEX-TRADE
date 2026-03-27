@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Setup: Silver Earth</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --code-bg: #f5f5f5;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            border-bottom: 2px solid black;
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .step {
+            margin-bottom: 40px;
+        }
+
+        .step-number {
+            font-weight: bold;
+            display: inline-block;
+            background: black;
+            color: white;
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            line-height: 24px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-x: auto;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: "Menlo", "Monaco", "Consolas", monospace;
+            position: relative;
+        }
+
+        code {
+            font-family: inherit;
+        }
+
+        .warning {
+            border: 1px solid black;
+            padding: 20px;
+            background: #fff;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: black;
+            color: white;
+            border-color: black;
+        }
+
+        .file-name {
+            font-family: monospace;
+            font-weight: bold;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        details {
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project Setup Instructions</h1>
+    <p>Follow these steps exactly to run the "Silver Earth" Cinematic Hero Section on Windows.</p>
+
+    <div class="step">
+        <h2><span class="step-number">1</span> Prerequisites</h2>
+        <p>Make sure you have <strong>Node.js</strong> installed. Open your Command Prompt (cmd) and type <code>node -v</code>. If it is not found, download and install the LTS version from <a href="https://nodejs.org/" target="_blank" style="color:black; text-decoration: underline;">nodejs.org</a>.</p>
+    </div>
+
+    <div class="step">
+        <h2><span class="step-number">2</span> Create Project & Install Engines</h2>
+        <p>Open your Command Prompt (cmd), navigate to where you want the project (e.g., Desktop), and run these commands one by one:</p>
+        
+        <pre><code>npm create vite@latest silver-earth -- --template react
+cd silver-earth
+npm install
+npm install three @types/three @react-three/fiber @react-three/drei
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p</code><button class="copy-btn" onclick="copyToClipboard(this)">Copy</button></pre>
+    </div>
+
+    <div class="step">
+        <h2><span class="step-number">3</span> Configure Styling</h2>
+        
+        <h3>A. Configure Tailwind</h3>
+        <p>Open <span class="file-name">tailwind.config.js</span> in the project folder and replace everything with:</p>
+        <pre><code>/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}</code><button class="copy-btn" onclick="copyToClipboard(this)">Copy</button></pre>
+
+        <h3>B. Setup CSS</h3>
+        <p>Open <span class="file-name">src/index.css</span> and replace everything with:</p>
+        <pre><code>@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  background: black;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}</code><button class="copy-btn" onclick="copyToClipboard(this)">Copy</button></pre>
+    </div>
+
+    <div class="step">
+        <h2><span class="step-number">4</span> The 3D Model (Critical)</h2>
+        <div class="warning">
+            ⚠ <strong>IMPORTANT:</strong> You need the Earth 3D file.
+            <br><br>
+            1. Get the file named <strong>earth.glb</strong> from your friend.
+            <br>
+            2. Place it inside the <strong>public</strong> folder of your project.
+            <br>
+            <em>(Path: silver-earth/public/earth.glb)</em>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2><span class="step-number">5</span> The Code</h2>
+
+        <h3>A. Create HeroSection.jsx</h3>
+        <p>Create a new file in the <strong>src</strong> folder named <span class="file-name">HeroSection.jsx</span>. Paste the code below (click "Show Code"):</p>
+        
+        <details open>
+            <summary>Click to Expand/Collapse HeroSection Code</summary>
+            <pre><code>import React, { useRef, useState, useEffect } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Stars, useGLTF } from '@react-three/drei';
+
+// ─── HERO CONTENT (Corrected Fade Logic) ──────────────────────────────────────
+const HeroContent = ({ visible }) => {
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [scrollFade, setScrollFade]     = useState(0);
+  const [contentFade, setContentFade]   = useState(1);
+
+  useEffect(() => {
+    if (!visible) return;
+    const t = setTimeout(() => setLoadProgress(1), 100);
+    return () => clearTimeout(t);
+  }, [visible]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const viewportHeight = window.innerHeight;
+
+      // Fixed Fade Logic: Starts at 50% scroll, ends at 110%
+      const fadeStart = viewportHeight * 0.5; 
+      const fadeEnd   = viewportHeight * 1.1; 
+      
+      if (scrollTop < fadeStart) {
+        setScrollFade(0);
+      } else if (scrollTop > fadeEnd) {
+        setScrollFade(1);
+      } else {
+        setScrollFade((scrollTop - fadeStart) / (fadeEnd - fadeStart));
+      }
+      
+      const logoBottom = 48 + 120;
+      const contentTopInViewport = viewportHeight - scrollTop;
+      const distance = contentTopInViewport - logoBottom;
+      const fadeThreshold = 50;
+      
+      if (distance > fadeThreshold) {
+        setContentFade(1);
+      } else if (distance < 0) {
+        setContentFade(0);
+      } else {
+        setContentFade(distance / fadeThreshold);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <>
+      <div className="relative w-full h-screen overflow-hidden">
+        {/* Logo */}
+        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-[9999]"
+          style={{ opacity: loadProgress, transition: 'opacity 0.8s ease-out', pointerEvents: 'none' }}>
+          <div style={{ position: 'relative', filter: 'drop-shadow(0 0 20px rgba(255,255,255,0.8))' }}>
+            {/* Simple SVG Placeholder for Logo */}
+            <svg viewBox="0 0 200 200" style={{ width: '120px', height: '120px' }}>
+               <circle cx="100" cy="100" r="40" stroke="white" strokeWidth="5" fill="none" />
+               <text x="50%" y="55%" textAnchor="middle" fill="white" fontFamily="Arial" fontSize="40">AM</text>
+            </svg>
+          </div>
+        </div>
+
+        {/* Title */}
+        <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+          style={{
+            opacity: loadProgress * (1 - scrollFade), 
+            transform: `translateY(${scrollFade * -50}px)`,
+            transition: 'opacity 0.1s linear, transform 0.1s linear',
+          }}>
+          <div style={{ textAlign: 'center' }}>
+            <h1 style={{
+                fontSize: 'clamp(80px, 15vw, 220px)',
+                fontWeight: 100,
+                color: 'white',
+                fontFamily: 'Arial, sans-serif',
+                letterSpacing: '0.15em',
+                textShadow: '0 0 40px rgba(255,255,255,0.3)'
+              }}>AXIOM</h1>
+            <p style={{ marginTop: '20px', letterSpacing: '0.35em', color: '#a3a3a3', textTransform: 'uppercase' }}>
+              Global Intelligence Platform
+            </p>
+          </div>
+        </div>
+
+        {/* 3D Scene */}
+        <div className="fixed inset-0 z-0 flex items-center justify-center">
+          <Canvas camera={{ position: [12, 0, 4], fov: 25 }} style={{ width: '100%', height: '100%' }}>
+            <Stars radius={200} depth={120} count={4000} factor={3.5} saturation={0} fade speed={0.1} />
+            <directionalLight position={[50, 175, 25]} intensity={loadProgress * 6 * (1 - scrollFade * 0.8)} color="#ffffff" />
+            <ambientLight intensity={0.05 * loadProgress * (1 - scrollFade)} />
+            <EarthModel loadProgress={loadProgress} scrollFade={scrollFade * 0.9} />
+          </Canvas>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="fixed bottom-12 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-3"
+          style={{ opacity: loadProgress > 0.8 ? (1 - scrollFade * 2) : 0 }}>
+          <p style={{ fontSize: '10px', letterSpacing: '0.3em', color: 'rgba(163,163,163,0.7)' }}>SCROLL TO EXPLORE</p>
+        </div>
+      </div>
+
+      {/* Content Below */}
+      <div className="relative bg-transparent text-white">
+        <div className="min-h-screen flex items-center justify-center px-8">
+          <div className="text-center" style={{ maxWidth: '700px', opacity: contentFade }}>
+            <h2 style={{ fontSize: '60px', fontWeight: 100, marginBottom: '32px' }}>NETWORK MAP</h2>
+            <p style={{ color: '#a3a3a3', fontSize: '17px', lineHeight: 1.75 }}>
+              Global connectivity visualization. Real-time data nodes and active server tracking across the hemisphere.
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+// Placeholder Earth Model (Requires earth.glb in public folder)
+const EarthModel = ({ loadProgress, scrollFade }) => {
+  const gltf = useGLTF('/earth.glb'); 
+  const groupRef = useRef();
+  
+  useFrame((state, delta) => {
+    if(groupRef.current) groupRef.current.rotation.y += delta * 0.05;
+  });
+
+  return <primitive ref={groupRef} object={gltf.scene} />;
+};
+
+const HeroSection = () => {
+  return <HeroContent visible={true} />;
+};
+
+export default HeroSection;</code><button class="copy-btn" onclick="copyToClipboard(this)">Copy</button></pre>
+        </details>
+
+        <h3>B. Update App.jsx</h3>
+        <p>Open <span class="file-name">src/App.jsx</span> and make it look like this:</p>
+        <pre><code>import HeroSection from './HeroSection';
+
+function App() {
+  return (
+    &lt;HeroSection /&gt;
+  );
+}
+
+export default App;</code><button class="copy-btn" onclick="copyToClipboard(this)">Copy</button></pre>
+    </div>
+
+    <div class="step">
+        <h2><span class="step-number">6</span> Run It</h2>
+        <p>In your terminal, run:</p>
+        <pre><code>npm run dev</code></pre>
+        <p>Open the link (http://localhost:5173) in your browser.</p>
+    </div>
+
+    <script>
+        function copyToClipboard(button) {
+            const pre = button.parentElement;
+            const code = pre.querySelector('code');
+            const range = document.createRange();
+            range.selectNode(code);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            
+            try {
+                document.execCommand('copy');
+                const originalText = button.innerText;
+                button.innerText = 'Copied!';
+                setTimeout(() => {
+                    button.innerText = originalText;
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy', err);
+            }
+            
+            window.getSelection().removeAllRanges();
+        }
+    </script>
+</body>
+</html>
